@@ -25,6 +25,19 @@ export function buildReelFilter(filters = {}, actor = {}) {
     query.record_status = RECORD_STATUS.ACTIVE;
   }
 
+  // Activity filter: "Active" = reels with paper left (REEL/CUT), "Inactive" = fully depleted (NILL)
+  // This overrides any conflicting `status` filter from activity_filter, applied before the status block
+  if (filters.activity_filter) {
+    const af = String(filters.activity_filter).toUpperCase();
+    if (af === 'ACTIVE') {
+      // Reels still in stock: weight > 0 (REEL = untouched, CUT = partially used)
+      query.status = { $in: ['REEL', 'CUT'] };
+    } else if (af === 'INACTIVE') {
+      // Fully depleted reels: weight = 0 (NILL)
+      query.status = 'NILL';
+    }
+  }
+
   // Field-targeted or global multi-field search
   if (filters.q) {
     const term = String(filters.q).trim();
@@ -126,8 +139,8 @@ export function buildReelFilter(filters = {}, actor = {}) {
     query.master_code_id = filters.master_code_id;
   }
 
-  // Status (REEL, CUT, NILL)
-  if (filters.status) {
+  // Status (REEL, CUT, NILL) — only applied if activity_filter has NOT already set query.status
+  if (filters.status && !filters.activity_filter) {
     const statuses = Array.isArray(filters.status)
       ? filters.status
       : String(filters.status).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);

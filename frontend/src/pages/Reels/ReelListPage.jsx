@@ -253,11 +253,14 @@ export default function ReelListPage() {
       const isAct = filterValues.activity_status.includes('Active');
       const isInact = filterValues.activity_status.includes('Inactive');
       if (isAct && isInact) {
+        // Both selected = show all — no activity_filter needed, backend defaults to ACTIVE record_status
         params.record_status = 'ALL';
       } else if (isAct) {
-        params.record_status = 'ACTIVE';
+        // Active = reels with paper remaining (REEL or CUT status, weight > 0)
+        params.activity_filter = 'ACTIVE';
       } else if (isInact) {
-        params.record_status = 'VOIDED';
+        // Inactive = fully depleted reels (NILL status, weight = 0)
+        params.activity_filter = 'INACTIVE';
       }
     }
     if (csv(filterValues.station)) params.station = csv(filterValues.station);
