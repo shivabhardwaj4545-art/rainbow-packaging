@@ -1270,9 +1270,9 @@ export default function ReelListPage() {
               </div>
             )}
 
-            <div className="overflow-x-auto">
+            <div className="overflow-auto max-h-[calc(100vh-260px)]">
               <table className="w-full min-w-[1100px] text-left text-sm">
-                <thead className="bg-slate-50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700 uppercase tracking-wider text-xs">
+                <thead className="sticky top-0 z-20 bg-slate-50 dark:bg-slate-900 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700 uppercase tracking-wider text-xs shadow-xs">
                   <tr>
                     {isRoleAdmin && (
                       <th className="px-3 py-3 w-10 text-center">
@@ -1370,7 +1370,7 @@ export default function ReelListPage() {
                         {renderSortIcon('created')}
                       </button>
                     </th>
-                    <th className="px-4 py-3 whitespace-nowrap text-right sticky right-0 z-10 bg-slate-50 dark:bg-slate-900 shadow-[-6px_0_8px_-6px_rgba(15,23,42,0.18)]">Actions</th>
+                    <th className="px-4 py-3 whitespace-nowrap text-right sticky right-0 z-30 bg-slate-50 dark:bg-slate-900 shadow-[-6px_0_8px_-6px_rgba(15,23,42,0.18)]">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-700 text-slate-700 dark:text-slate-300">
