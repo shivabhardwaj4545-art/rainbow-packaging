@@ -1245,7 +1245,7 @@ export async function updateReelEvent({ eventId, input, actor }) {
       throw createApiError(404, ERROR_CODES.NOT_FOUND, 'Reel event entry not found.');
     }
 
-    const payload = event.payload || {};
+    const payload = { ...(event.payload || {}) };
 
     if (input.station !== undefined && input.station.trim() !== '') {
       const stationTrim = input.station.trim();
@@ -1294,6 +1294,7 @@ export async function updateReelEvent({ eventId, input, actor }) {
     }
 
     event.payload = payload;
+    event.markModified('payload');
     event.is_edited = true;
     event.edited_at = new Date();
     event.edited_by = actor.id;
